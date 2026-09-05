@@ -40,3 +40,4 @@ npm run build
 ## Product Data
 
 Product data is stored in `public/api/products.json`. Add your image URL to each product's `image` field to update the catalog photos.
+# FloraDiMilano
