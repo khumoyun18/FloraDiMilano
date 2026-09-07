@@ -7,6 +7,7 @@ Object.assign(keys, {
   resetPassword: ['Новый пароль', 'Yangi parol', 'New password'],
   resetPasswordButton: ['Изменить пароль', 'Parolni o‘zgartirish', 'Change password'],
   resetHint: ['Введите email и новый пароль.', 'Email va yangi parolni kiriting.', 'Enter your email and new password.'],
+  passwordUpdated: ['Пароль изменён.', 'Parol o‘zgartirildi.', 'Password updated.'],
 })
 
 const languageIndex = { ru: 0, uz: 1, en: 2 }
