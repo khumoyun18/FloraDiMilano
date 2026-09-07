@@ -41,6 +41,16 @@ export const useStore = create((set, get) => ({
 		set({ accounts: nextAccounts, user: nextUser })
 		return { success: true }
 	},
+	updateProfile: (updates) => {
+		const currentUser = get().user
+		if (!currentUser) return { error: 'wrong' }
+		const updatedUser = { ...currentUser, ...updates }
+		const nextAccounts = get().accounts.map((item) => item.email === currentUser.email ? updatedUser : item)
+		localStorage.setItem('flora-accounts', JSON.stringify(nextAccounts))
+		localStorage.setItem('flora-user', JSON.stringify(updatedUser))
+		set({ accounts: nextAccounts, user: updatedUser })
+		return { success: true }
+	},
 	login: (email, password) => {
 		const account = get().accounts.find((item) => item.email.toLowerCase() === email.toLowerCase() && item.password === password)
 		if (!account) return { error: 'wrong' }

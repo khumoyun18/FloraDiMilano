@@ -8,6 +8,13 @@ Object.assign(keys, {
   resetPasswordButton: ['Изменить пароль', 'Parolni o‘zgartirish', 'Change password'],
   resetHint: ['Введите email и новый пароль.', 'Email va yangi parolni kiriting.', 'Enter your email and new password.'],
   passwordUpdated: ['Пароль изменён.', 'Parol o‘zgartirildi.', 'Password updated.'],
+  promoCode: ['Промокод', 'Promokod', 'Promo code'],
+  applyPromo: ['Применить', 'Qo‘llash', 'Apply'],
+  promoApplied: ['Скидка 10% применена.', '10% chegirma qo‘llandi.', '10% discount applied.'],
+  invalidPromo: ['Неверный промокод.', 'Promokod noto‘g‘ri.', 'Invalid promo code.'],
+  discount: ['Скидка', 'Chegirma', 'Discount'],
+  editProfile: ['Редактировать профиль', 'Profilni tahrirlash', 'Edit profile'],
+  saveProfile: ['Сохранить', 'Saqlash', 'Save'],
 })
 
 const languageIndex = { ru: 0, uz: 1, en: 2 }

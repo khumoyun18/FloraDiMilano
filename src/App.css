@@ -548,7 +548,7 @@
 .page-content p { max-width: 500px; color: var(--text-soft); line-height: 1.8; }
 
 .cart-button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 12px; background: transparent; color: var(--mint); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.account-button { padding: 10px 12px; border: 1px solid rgba(98, 239, 227, 0.35); background: transparent; color: var(--text-soft); font-size: 0.68rem; text-transform: uppercase; }
+.account-button { padding: 10px 12px; border: 1px solid rgba(98, 239, 227, 0.35); background: transparent; color: var(--text-soft); font-size: 0.68rem; text-transform: none; }
 .history-link { color: var(--mint); font-size: 0.68rem; text-transform: uppercase; }
 .language-select { padding: 8px 4px; border: 1px solid rgba(98, 239, 227, 0.35); background: #051012; color: var(--text-soft); font-size: 0.68rem; }
 .currency-select { padding: 8px 4px; border: 1px solid rgba(98, 239, 227, 0.35); background: #051012; color: var(--text-soft); font-size: 0.68rem; }
@@ -575,6 +575,11 @@
 .remove-item { font-size: 1.15rem; color: var(--text-muted); }
 .cart-total { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 22px 0; color: var(--text-soft); }
 .cart-total strong { color: var(--mint); }
+.promo-box { display: grid; gap: 8px; margin: 18px 0; }
+.promo-box > div { display: flex; gap: 8px; }
+.promo-box input { flex: 1; min-width: 0; padding: 12px; border: 1px solid var(--line); background: transparent; color: #fff; outline: none; }
+.promo-box button { padding: 12px 14px; background: var(--mint); color: #061617; font-size: 0.68rem; text-transform: uppercase; }
+.promo-box p { margin: 0; }
 .cart-submit { width: 100%; }
 .catalog-page h1, .about-page h1, .contact-page h1, .faq-page h1 { margin: 0 0 34px; font-family: 'Cormorant Garamond', serif; font-size: clamp(5rem, 11vw, 10rem); font-weight: 400; line-height: 0.8; text-transform: uppercase; }
 .catalog-lead { max-width: 540px; margin: 0 0 56px; color: var(--text-soft); line-height: 1.8; }
@@ -607,6 +612,87 @@
 .form-error { margin: 0; color: #ff76bb; font-size: 0.78rem; }
 .form-success { margin: 0; color: var(--mint); font-size: 0.78rem; }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+/* Editorial catalog layout */
+.catalog-shell {
+  width: 100%;
+  max-width: 1600px;
+  padding: 0;
+  background: #171817;
+}
+
+.catalog-shell .topbar-wrap {
+  background: var(--nav-bg, rgba(5, 15, 18, 0.94));
+}
+
+.catalog-page {
+  min-height: 100vh;
+  padding: 150px clamp(32px, 7vw, 120px) 110px;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(216, 179, 107, 0.08), transparent 24%),
+    #171817;
+}
+
+.catalog-page .section-kicker {
+  color: var(--mint);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.catalog-page h1 {
+  max-width: 900px;
+  margin: 0 0 24px;
+  color: #f3eee2;
+  font-size: clamp(5rem, 11vw, 10rem);
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+}
+
+.catalog-lead {
+  max-width: 540px;
+  margin: 0 0 58px;
+  color: rgba(243, 238, 226, 0.62);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.catalog-toolbar {
+  align-items: flex-end;
+  margin-bottom: 42px;
+}
+
+.catalog-filters { gap: 12px; }
+.catalog-filters button {
+  border-color: rgba(216, 179, 107, 0.28);
+  color: rgba(243, 238, 226, 0.74);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.catalog-filters .filter-active,
+.catalog-filters button:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.catalog-search {
+  border-color: rgba(216, 179, 107, 0.3);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.catalog-grid { gap: 24px; }
+.catalog-grid .product-card h3 { color: #f3eee2; }
+.catalog-grid .product-card .product-description { color: rgba(243, 238, 226, 0.58); }
+.catalog-grid .product-card .product-rating { color: #d8b36b; }
+
+@media (max-width: 620px) {
+  .catalog-page {
+    padding: 116px 20px 70px;
+  }
+
+  .catalog-page h1 {
+    font-size: clamp(4.5rem, 20vw, 6rem);
+  }
+}
 .about-layout, .contact-layout { display: grid; grid-template-columns: minmax(260px, 0.9fr) 1.1fr; gap: 80px; align-items: center; }
 .about-photo { min-height: 520px; background: linear-gradient(180deg, rgba(3, 14, 15, 0.1), rgba(3, 14, 15, 0.3)), url('https://images.unsplash.com/photo-1495231916356-a86217efff12?auto=format&fit=crop&w=900&q=85') center/cover; }
 .about-layout p, .contact-layout p { max-width: 500px; color: var(--text-soft); line-height: 1.8; }

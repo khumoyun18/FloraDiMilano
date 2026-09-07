@@ -20,7 +20,7 @@ const Catalog = ({ navItems }) => {
   })
 
   return (
-    <main className="page-shell">
+    <main className="page-shell catalog-shell">
       <Header navItems={navItems} />
       <section className="catalog-page content-section">
         <p className="section-kicker">01 / коллекция</p><h1>{text.catalogTitle}</h1>
