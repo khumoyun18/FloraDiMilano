@@ -1,0 +1,40 @@
+.account-panel {
+  width: min(440px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 34px);
+  color: #fff9eb;
+  background: linear-gradient(145deg, #182d28, #081716 58%);
+  border: 1px solid #77694b;
+  border-radius: 18px;
+  box-shadow: 0 18px 80px #0009;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+.account-panel::backdrop { background: #000a; backdrop-filter: blur(4px); }
+body:has(.account-panel[open]) { overflow: hidden; }
+.account-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.account-heading h2 { margin: 0; font: 500 clamp(2rem, 5vw, 2.8rem)/1.05 'Cormorant Garamond', Georgia, serif; }
+.account-close { flex: 0 0 44px; height: 44px; border-radius: 50%; font-size: 24px; }
+.account-close, .account-secondary, .account-password button { background: transparent; color: #ecdbb7; }
+.account-note, .account-body p, .account-body small { margin: 0; color: #cad4cd; line-height: 1.5; }
+.account-note { margin: 12px 0 18px; font-size: .85rem; }
+.account-modes { display: flex; padding: 4px; background: #030d0c; border-radius: 10px; }
+.account-modes button { flex: 1; padding: 10px 8px; border-radius: 7px; background: transparent; color: #cbd5cf; }
+.account-modes button[aria-pressed=true] { background: #29413a; color: white; }
+.account-body { display: grid; gap: 12px; margin-top: 20px; min-width: 0; overflow-wrap: anywhere; }
+.account-field { display: grid; gap: 6px; font-size: .88rem; color: #f2edde; }
+.account-body input { width: 100%; min-width: 0; background: #081311; color: white; border: 1px solid #64736b; padding: 12px; border-radius: 7px; font: inherit; font-size: 1rem; }
+.account-password { display: flex; margin-top: -6px; border: 1px solid #64736b; background: #081311; border-radius: 7px; }
+.account-password input { flex: 1; border: 0; }
+.account-password button { padding: 0 12px; font-size: .82rem; }
+.account-panel :focus-visible { outline: 2px solid #dec38e; outline-offset: 2px; }
+.account-submit { margin-top: 4px; background: #ddc498; color: #14241e; border-radius: 7px; font-weight: 600; }
+.account-panel button { min-height: 44px; }
+.account-panel button:disabled { opacity: .65; cursor: wait; }
+.account-secondary { text-decoration: underline; text-underline-offset: .22em; }
+.account-body .form-error { color: #ffbfaf; }
+.account-body .form-success { color: #acf1cb; }
+.recovery-code { padding: 14px; border: 1px solid #64736b; border-radius: 7px; font: 1.05rem monospace; user-select: all; }
+.account-name { font-size: 1.2rem; }

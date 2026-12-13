@@ -11,11 +11,12 @@ const Home = ({ navItems }) => {
   const { addToCart } = useCart()
   const { language, text, formatPrice } = useStore()
   const products = useProducts(language)
-  const orderSteps = language === 'uz'
-    ? [['1-QADAM', 'Sotib olmoqchi bo‘lgan gul yoki sovg‘ani tanlang'], ['2-QADAM', 'Buyurtma bering va email orqali tasdiq oling'], ['3-QADAM', 'Floristlarimiz kun boshida buketingizni ehtiyotkorlik bilan tayyorlaydi'], ['4-QADAM', 'Kuryer buyurtmangizni ko‘rsatilgan manzilga yetkazadi'], ['5-QADAM', 'Gullaringizdan zavqlaning']]
-    : language === 'en'
-      ? [['STEP 1', 'Choose the flowers or gifts you would like to buy'], ['STEP 2', 'Place your order and receive confirmation by email'], ['STEP 3', 'Our florists carefully create your bouquet at the start of the day'], ['STEP 4', 'A courier delivers your order to the address provided'], ['STEP 5', 'Enjoy the flowers at home or with someone you love']]
-      : [['1 ШАГ', 'Выберите цветы или подарки, которые хотите купить'], ['2 ШАГ', 'Оформите заказ и получите подтверждение по email'], ['3 ШАГ', 'Наши флористы бережно создадут букет в начале дня'], ['4 ШАГ', 'Курьер доставит заказ по указанному адресу'], ['5 ШАГ', 'Наслаждайтесь цветами дома или с любимым человеком']]
+  const orderSteps = {
+    uz: [['1-QADAM', 'Sotib olmoqchi bo‘lgan gul yoki sovg‘ani tanlang'], ['2-QADAM', 'Buyurtma bering va email orqali tasdiq oling'], ['3-QADAM', 'Floristlarimiz kun boshida buketingizni ehtiyotkorlik bilan tayyorlaydi'], ['4-QADAM', 'Kuryer buyurtmangizni ko‘rsatilgan manzilga yetkazadi'], ['5-QADAM', 'Gullaringizdan zavqlaning']],
+    en: [['STEP 1', 'Choose the flowers or gifts you would like to buy'], ['STEP 2', 'Place your order and receive confirmation by email'], ['STEP 3', 'Our florists carefully create your bouquet at the start of the day'], ['STEP 4', 'A courier delivers your order to the address provided'], ['STEP 5', 'Enjoy the flowers at home or with someone you love']],
+    ru: [['1 ШАГ', 'Выберите цветы или подарки, которые хотите купить'], ['2 ШАГ', 'Оформите заказ и получите подтверждение по email'], ['3 ШАГ', 'Наши флористы бережно создадут букет в начале дня'], ['4 ШАГ', 'Курьер доставит заказ по указанному адресу'], ['5 ШАГ', 'Наслаждайтесь цветами дома или с любимым человеком']],
+    fr: [["ÉTAPE 1","Choisissez vos fleurs ou votre cadeau."],["ÉTAPE 2","Passez commande et recevez la confirmation par e-mail."],["ÉTAPE 3","Nos fleuristes préparent votre bouquet avec soin."],["ÉTAPE 4","Un coursier livre votre commande à l’adresse indiquée."],["ÉTAPE 5","Profitez de vos fleurs ou offrez-les à un être cher."]],
+  }[language]
 
   return (
     <main className="page-shell home-shell">
