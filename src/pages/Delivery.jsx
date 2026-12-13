@@ -8,7 +8,6 @@ const Delivery = ({ navItems }) => {
     <main className="page-shell">
       <Header navItems={navItems} />
       <section className="delivery-page content-section">
-        <p className="section-kicker">05 / сервис</p>
         <h1>{text.deliveryTitle}</h1>
         <div className="delivery-grid">
           <article><strong>01</strong><h2>{text.deliveryMethod}</h2><p>{text.deliveryText}</p></article>

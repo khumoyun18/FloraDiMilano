@@ -534,8 +534,9 @@
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255, 255, 255, 0.42); }
 .contact-form .primary-button { align-self: flex-start; min-height: 46px; }
 
-.site-footer { display: grid; grid-template-columns: 0.7fr repeat(4, 1fr); gap: 34px; padding: 70px clamp(28px, 8vw, 120px); background: #010707; }
-.footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 3rem; }
+.site-footer { display: grid; grid-template-columns: 0.7fr repeat(3, 1fr); gap: 34px; padding: 70px clamp(28px, 8vw, 120px); background: #010707; }
+.footer-brand { display: block; width: 96px; max-width: 100%; align-self: start; }
+.footer-brand img { display: block; width: 100%; height: auto; }
 .footer-column { display: flex; flex-direction: column; gap: 10px; color: var(--text-muted); font-size: 0.67rem; line-height: 1.6; }
 .footer-column h3 { margin: 0 0 8px; color: var(--mint); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .footer-column p { margin: 0; }

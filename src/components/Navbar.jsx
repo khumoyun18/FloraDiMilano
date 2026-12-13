@@ -32,9 +32,6 @@ const Navbar = () => {
         <button className="icon-button" type="button" aria-label="Search">
           ⌕
         </button>
-        <a className="phone-link" href="tel:+375291136969">
-          +375 (29) 113-69-69
-        </a>
       </div>
     </header>
   )

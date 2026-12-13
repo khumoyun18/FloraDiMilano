@@ -8,7 +8,7 @@ const About = ({ navItems }) => {
     <main className="page-shell">
       <Header navItems={navItems} />
       <section className="about-page content-section">
-        <p className="section-kicker">02 / история</p><h1>{text.aboutTitle}</h1>
+        <h1>{text.aboutTitle}</h1>
         <div className="about-layout"><div className="about-photo" /><div><p className="about-lead">{text.aboutLead}</p><p>{text.aboutText}</p><p>{text.aboutText2}</p></div></div>
       </section>
       <Footer navItems={navItems} />

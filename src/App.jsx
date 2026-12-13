@@ -8,12 +8,12 @@ import Delivery from './pages/Delivery'
 import History from './pages/History'
 
 const navItems = [
-  { label: 'Главная', to: '/' },
-  { label: 'Каталог', to: '/catalog' },
-  { label: 'Доставка и оплата', to: '/delivery' },
-  { label: 'О нас', to: '/about' },
-  { label: 'Контакты', to: '/contact' },
-  { label: 'FAQ', to: '/faq' },
+  { label: 'home', to: '/' },
+  { label: 'catalog', to: '/catalog' },
+  { label: 'delivery', to: '/delivery' },
+  { label: 'about', to: '/about' },
+  { label: 'contact', to: '/contact' },
+  { label: 'faq', to: '/faq' },
 ]
 
 const App = () => {

@@ -9,14 +9,20 @@ const readJson = (key, fallback) => {
 	}
 }
 
+const savedLanguage = localStorage.getItem('flora-language')
+const initialLanguage = Object.hasOwn(translations, savedLanguage) ? savedLanguage : 'ru'
+document.documentElement.lang = initialLanguage
+
 export const useStore = create((set, get) => ({
-	language: localStorage.getItem('flora-language') || 'ru',
-	text: translations[localStorage.getItem('flora-language') || 'ru'],
+	language: initialLanguage,
+	text: translations[initialLanguage],
 	currency: localStorage.getItem('flora-currency') || 'UZS',
 	user: readJson('flora-user', null),
 	accounts: readJson('flora-accounts', []),
 	orders: readJson('flora-orders', []),
 	changeLanguage: (language) => {
+		if (!Object.hasOwn(translations, language)) return
+		document.documentElement.lang = language
 		localStorage.setItem('flora-language', language)
 		set({ language, text: translations[language] })
 	},
@@ -27,9 +33,12 @@ export const useStore = create((set, get) => ({
 	formatPrice: (price) => {
 		const currency = get().currency
 		const rates = { UZS: 12500, USD: 1, RUB: 80 }
-		const symbols = { UZS: 'so‘m', USD: '$', RUB: '₽' }
+		const language = get().language
 		const value = price * rates[currency]
-		return `${value.toLocaleString('en-US', { maximumFractionDigits: currency === 'UZS' ? 0 : 2 })} ${symbols[currency]}`
+		return new Intl.NumberFormat(language, {
+			style: 'currency', currency, minimumFractionDigits: 0,
+			maximumFractionDigits: currency === 'UZS' ? 0 : 2,
+		}).format(value)
 	},
 	register: (account) => {
 		const accounts = get().accounts
