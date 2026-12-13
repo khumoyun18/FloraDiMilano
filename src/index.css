@@ -30,9 +30,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
   min-height: 100vh;
-  overflow-x: hidden;
   background: radial-gradient(circle at top, rgba(32, 103, 92, 0.32), transparent 28%),
     linear-gradient(180deg, #030b0c 0%, #010708 100%);
   color: #fff;

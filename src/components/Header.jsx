@@ -32,6 +32,7 @@ const Header = ({ navItems = defaultNavItems }) => {
   const [authSuccess, setAuthSuccess] = useState('')
   const profileLabels = { ru: { profile: 'Профиль', username: 'Имя пользователя', phone: 'Телефон' }, uz: { profile: 'Profil', username: 'Foydalanuvchi nomi', phone: 'Telefon' }, en: { profile: 'Profile', username: 'Username', phone: 'Phone' } }[language]
   const labels = { Главная: text.home, Каталог: text.catalog, 'Доставка и оплата': text.delivery, 'О нас': text.about, Контакты: text.contact, FAQ: text.faq }
+  const menuLabels = { uz: { open: 'Menyu', close: 'Menyuni yopish' }, ru: { open: 'Меню', close: 'Закрыть меню' }, en: { open: 'Menu', close: 'Close menu' } }[language]
   const discountedTotal = total * (1 - promoDiscount)
 
   const handleAuth = (event) => {
@@ -71,18 +72,22 @@ const Header = ({ navItems = defaultNavItems }) => {
   }
 
   return <header className="topbar-wrap">
-    <div className="topbar">
-      <Link to="/" className="brand-mark" aria-label={text.home}><img src={logo} alt="FM logo" className="brand-logo" /></Link>
-      <button className="burger-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label="Menu">{menuOpen ? '×' : '☰'}</button>
-      <nav className={`main-nav${menuOpen ? ' menu-open' : ''}`} aria-label="Main navigation">{navItems.map((item) => <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>{labels[item.label] || item.label}</NavLink>)}</nav>
+    <div className={menuOpen ? "topbar menu-open" : "topbar"}>
+      <Link to="/" className="brand-mark" onClick={() => setMenuOpen(false)} aria-label={text.home}><img src={logo} alt="FM logo" className="brand-logo" /></Link>
+      <button className="burger-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={ menuOpen ? menuLabels.close : menuLabels.open } aria-expanded={menuOpen} aria-controls="main-navigation">{menuOpen ? '×' : '☰'}</button>
+      <nav id="main-navigation" className="main-nav" aria-label={menuLabels.open}>
+        {navItems.map((item) => <NavLink key={item.to} to={item.to} end={item.to === "/"} onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>{labels[item.label] || item.label}</NavLink>)}
+      </nav>
       <div className="nav-tools">
-        <select className="language-select" value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label="Language"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
-        <select className="currency-select" value={currency} onChange={(event) => changeCurrency(event.target.value)} aria-label="Currency"><option value="UZS">UZS</option><option value="USD">USD</option><option value="RUB">RUB</option></select>
-        <Link className="icon-button" to="/catalog" aria-label={text.search}>⌕</Link>
+        <div className="nav-preferences">
+          <select className="language-select" value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label="Language"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+          <select className="currency-select" value={currency} onChange={(event) => changeCurrency(event.target.value)} aria-label="Currency"><option value="UZS">UZS</option><option value="USD">USD</option><option value="RUB">RUB</option></select>
+          {user && <Link className="history-link" to="/history" onClick={() => setMenuOpen(false)}>{text.history}</Link>}
+          <button className="account-button" type="button" onClick={() => { setMenuOpen(false); setAuthError(''); setAuthSuccess(''); setAuthOpen(true) }}>{user ? user.username || user.name : text.account}</button>
+        </div>
+        <Link className="icon-button" to="/catalog" onClick={() => setMenuOpen(false)} aria-label={text.search}>⌕</Link>
         <a className="phone-link" href="tel:+375291136969">+375 (29) 113-69-69</a>
-        <button className="cart-button" type="button" onClick={() => { setOrderSent(false); setCheckoutOpen(false); setCartOpen(true) }}>{text.cart} <span>{itemCount}</span></button>
-        {user && <Link className="history-link" to="/history">{text.history}</Link>}
-        <button className="account-button" type="button" onClick={() => { setAuthError(''); setAuthSuccess(''); setAuthOpen(true) }}>{user ? user.username || user.name : text.account}</button>
+        <button className="cart-button" type="button" onClick={() => { setMenuOpen(false); setOrderSent(false); setCheckoutOpen(false); setCartOpen(true) }}>{text.cart} <span>{itemCount}</span></button>
       </div>
     </div>
 
