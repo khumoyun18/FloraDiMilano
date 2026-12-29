@@ -9,7 +9,7 @@ const Contact = ({ navItems }) => {
       <Header navItems={navItems} />
       <section className="contact-page content-section">
         <h1>{text.contactTitle}</h1>
-        <div className="contact-layout"><div><p className="contact-lead">{text.contactLead}</p><p>{text.openHours}</p></div><form className="contact-form" onSubmit={(event) => event.preventDefault()}><input required aria-label={text.name} placeholder={text.name} /><input required aria-label={text.phone} placeholder={text.phone} /><textarea required aria-label={text.yourComment} placeholder={text.yourComment} rows="5" /><button className="primary-button" type="submit">{text.send}</button></form></div>
+        <div className="contact-layout"><div><h2>{text.hours}</h2><p>{text.openHours}</p></div></div>
       </section>
       <Footer navItems={navItems} />
     </main>
