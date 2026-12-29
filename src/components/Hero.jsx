@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/useStore'
 import logo from '../assets/logo.png'
-import flowerImage from '../assets/flower.png'
+import flowerImage from '../assets/hero-bouquet.jpg'
 
 const Hero = () => {
   const { text } = useStore()
@@ -18,7 +18,7 @@ const Hero = () => {
         </div>
 
         <div className="hero-art" aria-hidden="true">
-          <div className="hero-art-frame"><img src={flowerImage} alt="" /></div>
+          <div className="hero-art-frame"><img src={flowerImage} alt="" width={1122} height={1402} fetchPriority="high" /></div>
           <div className="hero-logo-card"><img src={logo} alt="" /></div>
           <span className="hero-art-label">{text.flowerTagline}</span>
         </div>
