@@ -50,7 +50,7 @@ export const french = {
   "payment": "Paiement",
   "care": "Préparation",
   "deliveryText": "Nous livrons nos bouquets tous les jours.",
-  "paymentText": "Vous pouvez régler par carte en ligne.",
+  "paymentText": "Choisissez les espèces ou la carte pour cette commande de démonstration. Aucun paiement ne sera débité.",
   "careText": "Votre bouquet est préparé le jour de la livraison.",
   "aboutLead": "Des bouquets dont on se souvient.",
   "aboutText": "Chez Flora di Milano, notre équipe de fleuristes travaille avec des fleurs fraîches.",
