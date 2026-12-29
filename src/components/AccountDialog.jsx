@@ -6,7 +6,7 @@ function Field({ label, ...props }) {
   return <label className="account-field"><span>{label}</span><input {...props} /></label>
 }
 
-export default function AccountDialog({ onClose }) {
+export default function AccountDialog({ onClose, page = false }) {
   const dialog = useRef(null)
   const { text, user, login, register, logout, resetPassword, updateProfile } = useStore()
   const [mode, setMode] = useState('login')
@@ -21,6 +21,7 @@ export default function AccountDialog({ onClose }) {
   const title = code ? text.recovery : editing ? text.editProfile : profile ? text.account : resetting ? text.forgotPassword : signingUp ? text.register : text.login
 
   useEffect(() => {
+    if (page) return
     const panel = dialog.current
     const opener = document.activeElement
     panel.showModal()
@@ -29,7 +30,7 @@ export default function AccountDialog({ onClose }) {
       const target = opener?.getClientRects().length ? opener : document.querySelector('.burger-button')
       target?.focus()
     }
-  }, [])
+  }, [page])
 
   function switchMode(next) {
     setMode(next)
@@ -64,9 +65,10 @@ export default function AccountDialog({ onClose }) {
     }
   }
 
-  return <dialog ref={dialog} className="account-panel" aria-labelledby="account-title"
+  const Panel = page ? 'section' : 'dialog'
+  return <Panel ref={dialog} className="account-panel" aria-labelledby="account-title"
     onCancel={event => { event.preventDefault(); if (!pending) onClose() }}
-    onClick={event => { if (!pending && event.target === dialog.current) {
+    onClick={event => { if (!page && !pending && event.target === dialog.current) {
       const { left, right, top, bottom } = dialog.current.getBoundingClientRect()
       if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) onClose()
     } }}>
@@ -111,5 +113,5 @@ export default function AccountDialog({ onClose }) {
           onClick={() => switchMode(resetting ? 'login' : 'reset')}>{resetting ? text.login : text.forgotPassword}</button>}
       </form>
     </>}
-  </dialog>
+  </Panel>
 }

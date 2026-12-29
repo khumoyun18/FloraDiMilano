@@ -876,3 +876,10 @@
   .auth-modal input { min-width: 0; width: 100%; }
   :is(.checkout-form, .auth-modal, .contact-form, .promo-box) :is(input, textarea), .catalog-search { font-size: 1rem; }
 }
+
+.login-page { min-height: 100dvh; display: grid; place-items: center; padding: 24px 0; }
+.login-page .account-panel { margin: 0; }
+.product-loading { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; justify-content: center; min-height: 12rem; color: #ddc498; }
+.product-loading span { width: 26px; height: 26px; border: 2px solid #ddc49844; border-top-color: currentColor; border-radius: 50%; animation: flora-spin .8s linear infinite; }
+@keyframes flora-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .product-loading span { animation: none; } }

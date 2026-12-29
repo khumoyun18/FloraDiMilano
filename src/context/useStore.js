@@ -43,8 +43,14 @@ export const useStore = create((set, get) => ({
 	...accountActions(set, get),
 	addOrder: (order) => {
 		const { orders, user } = get()
+		const session = storedUser()
+		if (!user?.email || session?.email !== user.email) {
+			set({ user: session })
+			return false
+		}
 		const nextOrders = [{ ...order, userEmail: user?.email, id: Date.now(), date: new Date().toLocaleDateString() }, ...orders]
 		localStorage.setItem('flora-orders', JSON.stringify(nextOrders))
 		set({ orders: nextOrders })
+		return true
 	},
 }))

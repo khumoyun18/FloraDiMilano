@@ -1,3 +1,4 @@
+import ProductLoading from '../components/ProductLoading'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Hero from '../components/Hero'
@@ -39,7 +40,7 @@ const Home = ({ navItems }) => {
           <p>{text.popularLead}</p>
         </div>
         <div className="product-grid">
-          {products.slice(0, 3).map((product) => <article className="product-card" key={product.id}>
+          {products == null ? <ProductLoading /> : products.slice(0, 3).map((product) => <article className="product-card" key={product.id}>
             <div className="product-image-wrap"><img src={product.image} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackImage }} alt={product.name} />{product.badge && <span className="product-badge">{text[product.badge] || product.badge}</span>}</div>
             <h3>{product.name}</h3><p className="product-description">{product.description}</p><p className="product-rating">★ {product.rating}</p><p>{formatPrice(product.price)}</p><button className="outline-button" type="button" onClick={() => addToCart(product)}>{text.add}</button>
           </article>)}

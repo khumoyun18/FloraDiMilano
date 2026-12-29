@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/:page(login|catalog|about|contact|delivery|faq|history)", "destination": "/index.html" }]
+}

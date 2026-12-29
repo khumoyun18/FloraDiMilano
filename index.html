@@ -7,9 +7,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/flora-touch-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flora Di Milano</title>
+    <style>.boot-loading{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:12px;background:#081716;color:#ddc498;font:24px Georgia,serif}.boot-loading img{animation:flora-pulse 1s ease-in-out infinite alternate}@keyframes flora-pulse{to{opacity:.45}}@media(prefers-reduced-motion:reduce){.boot-loading img{animation:none}}</style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div role="status" class="boot-loading"><img src="/flora-icon-32.png" alt="" width="32" height="32" />Flora di Milano</div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

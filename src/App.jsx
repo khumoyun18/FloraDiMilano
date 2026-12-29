@@ -1,3 +1,4 @@
+import Login from './pages/Login'
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
@@ -19,6 +20,7 @@ const navItems = [
 const App = () => {
   return (
     <Routes>
+      <Route path="/login" element={<Login />} />
       <Route path="/" element={<Home navItems={navItems} />} />
       <Route path="/catalog" element={<Catalog navItems={navItems} />} />
       <Route path="/delivery" element={<Delivery navItems={navItems} />} />

@@ -8,25 +8,27 @@ import { productName, productDescription } from '../data/productCopy'
 const categoryKeys = ['mono', 'mixed', 'composition', 'gifts']
 
 export const useProducts = (language = 'ru') => {
-  const [products, setProducts] = useState(fallbackProducts)
+  const [products, setProducts] = useState(null)
 
   useEffect(() => {
     let active = true
 
-    axios.get('/api/products.json')
+    const controller = new AbortController()
+    axios.get('/api/products.json', { signal: controller.signal, timeout: 8000 })
       .then(({ data }) => {
-        if (active && Array.isArray(data)) setProducts(data)
+        if (active) setProducts(Array.isArray(data) ? data : fallbackProducts)
       })
       .catch(() => {
-        // Keep the fallback catalog available when the API is unavailable.
+        if (active) setProducts(fallbackProducts)
       })
 
     return () => {
       active = false
+      controller.abort()
     }
   }, [])
 
-  return products.map((product, index) => {
+  return products?.map((product, index) => {
     return {
       ...product,
       id: product.id || `flower-${index + 1}`,
